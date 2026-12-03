@@ -69,10 +69,10 @@ function syncIdentity() {
   let sIdx = read("site/index.html");
   sIdx = sIdx
     .replace(/<title>[^<]*<\/title>/, `<title>${domain}</title>`)
-    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${domain} — work, projects, talks and themes, opened in an editor.">`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${domain} — work, research, projects and themes, opened in an editor.">`)
     .replace(/(<a class="brand"[^>]*>.*?<span>)[^<]*(<\/span><\/a>)/s, `$1${domain}$2`)
     .replace(/<a href="https:\/\/github\.com\/[^"]*" rel="me">github<\/a>/, `<a href="${ghUrl}" rel="me">github</a>`)
-    .replace(/<h1 class="sr-only">[^<]*<\/h1>/, `<h1 class="sr-only">${domain} — work, projects, talks and themes.</h1>`)
+    .replace(/<h1 class="sr-only">[^<]*<\/h1>/, `<h1 class="sr-only">${domain} — work, research, projects and themes.</h1>`)
     .replace(/<span class="bar-title">[^<]*<\/span>/, `<span class="bar-title">${barTitle}</span>`);
   write("site/index.html", sIdx);
 
@@ -328,14 +328,14 @@ if (FETCH_GH) {
 
 // ---------- 6. content.json & themes.json ----------
 const aboutLines = [
-  `# ${ID.name}`,
+  `# ${ID.name}${ID.handle ? ` (${ID.handle})` : ""}`,
   "",
   CONFIG.about.bio,
   ...(CONFIG.about.extra ? ["", CONFIG.about.extra] : []),
   "",
   ...CONFIG.links.filter((l) => !l.url.startsWith("mailto:")).map((l) => `[${l.label}](${l.url})`),
 ];
-const about = { repo: OWNER, lines: aboutLines };
+const about = { repo: OWNER, facts: CONFIG.about.facts || [], lines: aboutLines };
 const themeThumbs = Object.fromEntries(themes.map((t) => [t.slug, `assets/themes/${t.slug}.svg`]));
 write("site/content.json", {
   owner: OWNER,
@@ -346,6 +346,8 @@ write("site/content.json", {
   themeStats: {},
   themeThumbs,
   work: CONFIG.work || [],
+  certifications: CONFIG.certifications || [],
+  research: CONFIG.research || [],
   talks: CONFIG.talks || [],
   links: CONFIG.links || [],
   more: MORE,

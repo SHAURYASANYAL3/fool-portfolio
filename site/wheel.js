@@ -299,6 +299,23 @@ function paintTile(kind, { colors, palettes, stack, wordmark }) {
       g.fillRect(8, 8 + y * (h - 24), (w - 16) * len, 2.4);
     });
     g.globalAlpha = 1;
+  } else if (kind === "research") {
+    const pts = [[24, 58], [48, 28], [74, 46], [102, 22], [126, 48], [62, 72], [106, 68]];
+    const edges = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 2], [2, 6], [6, 4]];
+    g.strokeStyle = `rgba(${colors.ink},0.35)`;
+    g.lineWidth = 0.9;
+    edges.forEach(([a, b]) => {
+      g.beginPath();
+      g.moveTo(...pts[a]);
+      g.lineTo(...pts[b]);
+      g.stroke();
+    });
+    pts.forEach(([x, y], k) => {
+      g.fillStyle = k % 3 === 1 ? `rgb(${colors.accent})` : `rgba(${colors.ink},0.88)`;
+      g.beginPath();
+      g.arc(x, y, k % 3 === 1 ? 3 : 2.1, 0, TAU);
+      g.fill();
+    });
   } else if (kind === "talks") {
     g.strokeStyle = `rgba(${colors.ink},0.5)`;
     g.lineWidth = 0.8;

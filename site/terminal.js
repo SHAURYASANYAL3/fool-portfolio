@@ -610,7 +610,7 @@ export function createTerminal(buffer, options) {
           buffer.append(cal.code, cal.block);
           if (!(await calendar(cal, mine, instant))) return;
         }
-        if (block.viewer && mine === token) {
+        if (block.viewer && viewer && mine === token) {
           buffer.append(viewer.figure);
           showShot(0);
           restart(false);

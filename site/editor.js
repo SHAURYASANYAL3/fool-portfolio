@@ -132,9 +132,9 @@ function applyTheme(name, remember = false) {
 
 const about = (() => {
   const lines = content.about.lines;
-  const links = lines.map((line) => line.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)).filter(Boolean).map((m) => ({ name: m[1].toLowerCase(), url: m[2] }));
+  const links = (content.links?.length ? content.links.map((l) => ({ name: l.label.toLowerCase(), url: l.url })) : lines.map((line) => line.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)).filter(Boolean).map((m) => ({ name: m[1].toLowerCase(), url: m[2] })));
   const text = lines.filter((line) => line.trim() && !/^#|^\[/.test(line));
-  return { name: content.about.repo, bio: text, links };
+  return { name: content.about.repo, bio: text, facts: content.about.facts || [], links };
 })();
 
 const MORE = new Set(content.more || []);
@@ -145,9 +145,10 @@ const childrenOf = (id) => children.filter((entry) => entry.parent === id);
 const shipped = themes.filter((theme) => theme.included);
 const entries = [
   { id: "about", label: "whoami", kind: "about", tile: "about" },
+  ...(content.research?.length ? [{ id: "research", label: "research/", kind: "research", tile: "research" }] : []),
   ...projectEntries.filter((entry) => !entry.parent),
   { id: "work", label: "work/", kind: "work", tile: "work" },
-  { id: "talks", label: "talks/", kind: "talks", tile: "talks" },
+  ...(content.talks?.length ? [{ id: "talks", label: "talks/", kind: "talks", tile: "talks" }] : []),
   ...(childrenOf("more").length ? [{ id: "more", label: "more/", kind: "more" }] : []),
   ...(stack ? [{ id: "stack", label: "stack/", kind: "stack", tile: "stack" }] : []),
   { id: "themes", label: "themes/", kind: "themes", tile: "themes" },
@@ -281,7 +282,7 @@ function refit() {
 const pad = (label) => label.padEnd(9);
 const num = (value) => fmt(value ?? 0).padStart(6);
 const fact = (label, value, extra = []) => ({ segments: [[pad(label), "t-key"], [num(value), "md-num"], ...extra] });
-const month = (iso) => iso.slice(0, 7);
+const month = (iso) => (iso ? iso.slice(0, 7) : "—");
 
 function starShare(stars) {
   const total = snapshot.stars?.total || 0;
@@ -300,7 +301,7 @@ function room(used) {
 function projectSpec(project) {
   const { share, note } = starShare(project.stars || 0);
   const out = [
-    { segments: [[project.repo, "md-h md-h1"]] },
+    { segments: [[project.repo, "md-h md-h1"], ...(project.tag ? [["  " + project.tag, "t-dim"]] : [])] },
     ...(project.description ? [{ segments: [project.description], className: "t-dim" }] : []),
     { segments: [" "] },
     fact("stars", project.stars, ["  ", ...gauge(share / 100, 17 + note.length), ...(note ? [[note, "t-dim"]] : [])]),
@@ -310,17 +311,21 @@ function projectSpec(project) {
     ...Object.entries(project.counts || {}).map(([name, value]) => fact(name, value)),
     fact("files", project.files),
     { segments: [[pad("lang"), "t-key"], [project.language || "—", "md-code"], ...(project.license ? [["  " + project.license, "t-dim"]] : [])] },
-    { segments: [[pad("since"), "t-key"], project.created || "—", ["  pushed ", "t-dim"], project.pushed] },
+    { segments: [[pad("since"), "t-key"], project.created || "—", ["  pushed ", "t-dim"], project.pushed || "—"] },
   ];
+  const readme = (project.lines || []).filter((line) => line && !line.startsWith("#") && !line.startsWith("\u0001") && !/^\[[^\]]+\]\([^)]+\)$/.test(line) && line !== project.description);
   const url = project.url;
+  const extraLinks = (project.lines || []).map((line) => line.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)).filter(Boolean).filter((m) => m[2] !== url);
   return {
     cwd: `~/P/${project.repo}`,
     branch: project.branch || "main",
     shots: project.images.map((image, index) => ({ ...image, repo: project.repo, file: image.file, name: image.label || fileLabel(image, index) })),
     blocks: [
       { cmd: `fetch ${project.repo}`, out },
-      { cmd: "ls shots/", viewer: true },
-      { cmd: `open ${url.replace(/^https:\/\//, "")}`, link: { text: url.replace(/^https:\/\//, ""), href: url } },
+      ...(readme.length ? [{ cmd: "cat README.md", out: readme.map((line) => ({ segments: [line], className: line.startsWith("Built with ") ? "t-key" : "" })) }] : []),
+      ...(project.images.length ? [{ cmd: "ls shots/", viewer: true }] : []),
+      ...(url ? [{ cmd: `open ${url.replace(/^https:\/\//, "")}`, link: { text: url.replace(/^https:\/\//, ""), href: url } }] : []),
+      ...extraLinks.map(([_, label, href]) => ({ cmd: `open ${label.toLowerCase()}`, link: { text: label.toLowerCase(), href } })),
     ],
   };
 }
@@ -346,6 +351,7 @@ function aboutSpec() {
         cmd: "whoami",
         out: [
           ...about.bio.map((line) => ({ segments: [line], className: "t-dim" })),
+          ...(about.facts.length ? [{ segments: [" "] }, ...about.facts.map((f) => ({ segments: [[pad(f.label), "t-key"], [f.value, ""]] }))] : []),
         ],
       },
       {
@@ -448,20 +454,41 @@ function triptych(files) {
   });
 }
 
-const WHEN_W = 24;
+const WHEN_W = 16;
+function logLines(list, labelKey = "org") {
+  return list.flatMap((item) => [
+    { segments: [[(item.when || "").padEnd(WHEN_W), "t-dim"], item.url ? [item.title, "", item.url] : [item.title, "t-key"], ...(item[labelKey] ? [["  @ " + item[labelKey], "t-dim"]] : []), ...(item.where ? [["  · " + item.where, "t-dim"]] : [])] },
+    { segments: [[" ".repeat(WHEN_W)], [item.desc || ""]], className: "t-hang" },
+  ]);
+}
 function workSpec() {
   const list = content.work || [];
   const jobs = list.filter((item) => item.kind !== "talk");
-  const out = list.filter((item) => item.kind !== "talk").flatMap((item) => [
-    { segments: [[item.when.padEnd(WHEN_W), "t-dim"], item.url ? [item.title, "", item.url] : [item.title, "t-key"], ...(item.org ? [["  @ " + item.org, "t-dim"]] : []), ...(item.where ? [["  · " + item.where, "t-dim"]] : [])] },
-    { segments: [[" ".repeat(WHEN_W)], [item.desc || ""]], className: "t-hang" },
-  ]);
+  const certs = content.certifications || [];
   return {
     cwd: "~/work",
     branch: null,
     blocks: [
-      { cmd: "fetch work/", out: [fact("entries", jobs.length), fact("programs", jobs.filter((item) => /summer of|google summer/i.test(item.title)).length)] },
-      { cmd: "git log --format='%ad  %s' work/", out },
+      { cmd: "fetch work/", out: [fact("entries", jobs.length), fact("certs", certs.length)] },
+      { cmd: "git log --format='%ad  %s' work/", out: logLines(jobs, "org") },
+      ...(certs.length ? [{ cmd: "cat certs/achievements.log", out: logLines(certs, "org") }] : []),
+    ],
+  };
+}
+
+function researchSpec() {
+  const list = content.research || [];
+  const out = list.flatMap((paper) => [
+    { segments: [[(paper.when || "").padEnd(11), "t-dim"], paper.url ? [paper.title, "", paper.url] : [paper.title, "t-key"]] },
+    ...(paper.venue ? [{ segments: [[" ".repeat(11)], [paper.venue, "t-code"]], className: "t-hang" }] : []),
+    { segments: [[" ".repeat(11)], [paper.desc || ""]], className: "t-hang" },
+  ]);
+  return {
+    cwd: "~/research",
+    branch: null,
+    blocks: [
+      { cmd: "fetch research/", out: [fact("papers", list.length), { segments: [[pad("labs"), "t-key"], ["Team Auralis · Shinraya Tech Labs", ""]] }, { segments: [[pad("focus"), "t-key"], ["Softmax Dilution · Generational Context · Pre-Exec Hypervisors · CIC", "t-dim"]] }] },
+      { cmd: "cat publications.bib", out },
     ],
   };
 }
@@ -504,10 +531,12 @@ function moreSpec() {
   const list = childrenOf("more").map((entry) => entry.data);
   const stars = list.reduce((sum, project) => sum + (project.stars || 0), 0);
   const { share, note } = starShare(stars);
+  const createdDates = list.map((project) => project.created).filter(Boolean).sort();
+  const pushedDates = list.map((project) => project.pushed).filter(Boolean).sort();
   const out = [
     fact("stars", stars, ["  ", ...gauge(share / 100, 17 + note.length), ...(note ? [[note, "t-dim"]] : [])]),
     fact("forks", list.reduce((sum, project) => sum + (project.forks || 0), 0)),
-    { segments: [[pad("since"), "t-key"], month(list.map((project) => project.created).sort()[0]), ["  pushed ", "t-dim"], month(list.map((project) => project.pushed).sort().at(-1))] },
+    { segments: [[pad("since"), "t-key"], month(createdDates[0]), ["  pushed ", "t-dim"], month(pushedDates.at(-1))] },
   ];
   return {
     cwd: "~/P",
@@ -536,7 +565,8 @@ function moreSpec() {
 }
 
 function textOf(entry) {
-  if (entry.kind === "work") return (content.work || []).map((item) => `${item.title} ${item.org || ""} ${item.desc || ""}`).join(" ");
+  if (entry.kind === "work") return [...(content.work || []), ...(content.certifications || [])].map((item) => `${item.title} ${item.org || ""} ${item.desc || ""}`).join(" ");
+  if (entry.kind === "research") return (content.research || []).map((item) => `${item.title} ${item.venue || ""} ${item.desc || ""}`).join(" ");
   if (entry.kind === "talks") return (content.talks || []).map((item) => `${item.name} ${item.place} ${item.desc || ""}`).join(" ");
   if (entry.kind === "more") return childrenOf("more").map((child) => `${child.data.repo} ${child.data.description || ""}`).join(" ");
   if (entry.kind === "project") return [entry.data.repo, entry.data.description, entry.data.language, entry.data.lines.join(" ")].join(" ");
@@ -551,8 +581,9 @@ function barView(entry) {
     return [["STARS", fmt(p.stars)], ["FORKS", fmt(p.forks ?? 0)], ["WATCH", fmt(p.watchers ?? 0)]];
   }
   if (entry.kind === "themes") return [["THEMES", String(themes.length)], ["BUILT-IN", String(themes.filter((theme) => theme.included).length)]];
-  if (entry.kind === "work") return [["ROLES", String((content.work || []).filter((item) => item.kind !== "talk").length)], ["SINCE", "2021"], ["NOW", "ALBY"]];
-  if (entry.kind === "talks") return [["TALKS", String((content.talks || []).length)], ["COUNTRIES", "4"], ["SINCE", "2022"]];
+  if (entry.kind === "work") return [["ROLES", String((content.work || []).filter((item) => item.kind !== "talk").length)], ["CERTS", String((content.certifications || []).length)], ["NOW", "STEEGA / RTIH"]];
+  if (entry.kind === "research") return [["PAPERS", String((content.research || []).length)], ["LABS", "2"], ["FOCUS", "ACI / SEC"]];
+  if (entry.kind === "talks") return [["TALKS", String((content.talks || []).length)], ["SINCE", "2025"]];
   if (entry.kind === "more") return [["PROJECTS", String(childrenOf("more").length)]];
   if (entry.kind === "stack") return [["LANGS", String(stack.languages.length)], ["TOOLS", String(stack.tools.length)], ["AI", String(stack.ai?.length ?? 0)]];
   return [["REPOS", fmt(snapshot.stars.repositoryCount)], ["STARS", fmt(snapshot.stars.total)], ["FOLLOWERS", fmt(snapshot.followers)]];
@@ -594,6 +625,11 @@ function open(entry) {
     winbar.textContent = orgs.length ? `work/ — ${orgs.join(" · ")}` : "work/";
     tabFile.textContent = "/work/";
     terminal.show(workSpec());
+    cleanup = () => terminal.destroy();
+  } else if (entry.kind === "research") {
+    winbar.textContent = `research/ — ${(content.research || []).length} papers & studies`;
+    tabFile.textContent = "/research/";
+    terminal.show(researchSpec());
     cleanup = () => terminal.destroy();
   } else if (entry.kind === "talks") {
     winbar.textContent = `talks/ — ${(content.talks || []).length} talks`;
@@ -663,6 +699,8 @@ tabline.addEventListener("click", () => (editor.classList.contains("is-tree-open
 function findEntry(name) {
   const wanted = key(name.replace(/\/README\.md$/i, "").replace(/^~\/Projects\/?/, ""));
   if (!wanted || ["readmemd", "about", "whoami", "home"].includes(wanted)) return entries.find((entry) => entry.kind === "about");
+  if (["papers", "publications", "research"].includes(wanted)) return entries.find((entry) => entry.kind === "research") || entries.find((entry) => entry.kind === "about");
+  if (["certs", "achievements", "experience", "cv"].includes(wanted)) return entries.find((entry) => entry.kind === "work") || entries.find((entry) => entry.kind === "about");
   if (["git", "gitlog", "log"].includes(wanted)) return entries.find((entry) => entry.kind === "stack") || entries.find((entry) => entry.kind === "about");
   return entries.find((entry) => key(entry.id) === wanted || key(entry.label) === wanted);
 }

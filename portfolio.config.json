@@ -1,21 +1,40 @@
 {
   "identity": {
     "name": "Shaurya Sanyal",
+    "handle": "Mr Fool",
     "barTitle": "SHAURYA SANYAL",
     "terminalUser": "shaurya",
     "domain": "shauryasanyal.dev",
-    "tagline": "systems, autonomous ai, low-level c.",
+    "tagline": "systems, autonomous ai, security & research.",
     "github": "SHAURYASANYAL3",
     "storagePrefix": "portfolio"
   },
   "about": {
-    "bio": "CS Undergrad & Systems Researcher architecting autonomous AI agent infrastructure, distributed systems telemetry, and custom low-level C & Rust runtimes.",
-    "extra": "Visakhapatnam, India · Shinraya Tech Labs"
+    "bio": "B.Tech CSE (Cybersecurity) undergraduate at Baba Institute of Technology & Sciences (BITS), Visakhapatnam (2025–2029). Alias: Mr Fool. Engineering autonomous AI agent observability, pre-execution invariant engines, privacy-preserving retrieval, and low-level C/Rust systems.",
+    "extra": "Founder @ Shinraya Tech Labs & E-VARA · Researcher @ Team Auralis · R&D Specialist @ STEEGA Pvt Ltd · Future Founder @ RTIH AP · Microsoft Learn Student Ambassador · Visakhapatnam, India",
+    "facts": [
+      {
+        "label": "degree",
+        "value": "B.Tech CSE (Cybersecurity) · BITS Visakhapatnam (2025–2029)"
+      },
+      {
+        "label": "labs",
+        "value": "Shinraya Tech Labs (Founder) · Team Auralis (Researcher)"
+      },
+      {
+        "label": "honors",
+        "value": "NSOC 26 Top 27/125 · RTIH AP Future Founder · MLSA"
+      },
+      {
+        "label": "focus",
+        "value": "Attention Dilution · Runtime Hypervisors · C / Rust / Linux"
+      }
+    ]
   },
   "links": [
     {
       "label": "Email",
-      "url": "mailto:shauryasanya.21jun@gmail.com"
+      "url": "mailto:shauryasanyal.21jun@gmail.com"
     },
     {
       "label": "GitHub",
@@ -28,61 +47,306 @@
     {
       "label": "Portfolio",
       "url": "https://fool-portfolio.vercel.app/"
+    },
+    {
+      "label": "Peerlist",
+      "url": "https://peerlist.io/shauryasanyal"
+    },
+    {
+      "label": "DEV",
+      "url": "https://dev.to/shauryasanyal3"
+    },
+    {
+      "label": "PyPI",
+      "url": "https://pypi.org/user/SHAURYASANYAL3/"
+    },
+    {
+      "label": "Shinraya",
+      "url": "https://github.com/Shinraya-Tech-Labs"
+    },
+    {
+      "label": "Auralis",
+      "url": "https://github.com/Team-Auralis"
     }
   ],
   "work": [
     {
-      "when": "2024 – present",
-      "title": "Systems Researcher & Core Architect",
-      "org": "Shinraya Tech Labs",
+      "when": "2026 – present",
+      "title": "Research & Development Specialist",
+      "org": "STEEGA Pvt Ltd",
+      "where": "Visakhapatnam, India",
+      "desc": "Leading technical R&D and rapid prototyping across computer systems, telemetry pipelines, agentic AI workflows, and edge security architectures."
+    },
+    {
+      "when": "2026 – present",
+      "title": "Future Founder (Innovation Fellow)",
+      "org": "Ratan Tata Innovation Hub (RTIH) AP",
+      "where": "Andhra Pradesh",
+      "desc": "Selected Future Founder representing BITS Visakhapatnam in startup incubation, validating enterprise trust and identity security systems."
+    },
+    {
+      "when": "2025 – present",
+      "title": "Founder & Lead Systems Architect",
+      "org": "Shinraya Tech Labs / E-VARA & TrustLayer",
       "where": "Open Source",
-      "desc": "Leading research on autonomous AI agent security invariants, forensic telemetry pipelines, and agent observability platforms.",
+      "desc": "Architected Panoptis (AgentWatch) pre-execution hypervisor on PyPI, E-VARA identity defense (NSOC 26 Top 27/125 at e-vara.vercel.app), ATLAS, slopgate, and VEX.",
       "url": "https://github.com/Shinraya-Tech-Labs"
     },
     {
-      "when": "2023 – present",
-      "title": "Open Source Architect & Systems Builder",
-      "org": "Independent",
+      "when": "2025 – present",
+      "title": "Autonomous Systems Researcher",
+      "org": "Team Auralis",
+      "where": "AI Research",
+      "desc": "Authored The Fool's Theorem (Softmax Inundation Bound), Generational Context, Gen-FUTS tree search, and Civilizational Intent Conservation (CIC).",
+      "url": "https://github.com/Team-Auralis/ACI-Architecture-Framework"
+    },
+    {
+      "when": "2025 – present",
+      "title": "Microsoft Learn Student Ambassador (MLSA)",
+      "org": "Microsoft",
+      "where": "Global / GDG Vizag",
+      "desc": "Mentoring student developers in cloud architecture, AI engineering, Linux systems, and open-source contribution; led GDG Vizag CSS & WebCraft workshops."
+    },
+    {
+      "when": "2025 – 2029",
+      "title": "B.Tech CSE – Cybersecurity",
+      "org": "Baba Institute of Technology & Sciences (BITS)",
       "where": "Visakhapatnam, India",
-      "desc": "Building custom Debian kernel workflows (RyuOS), network link aggregation engines (AetherBond), and threat detection frameworks.",
-      "url": "https://github.com/SHAURYASANYAL3"
+      "desc": "Undergraduate specialization in cybersecurity, cryptography, operating systems, low-level C/C++/Rust engineering, and machine learning."
+    }
+  ],
+  "certifications": [
+    {
+      "when": "2026",
+      "title": "NSOC 26 Top 27 Finalist",
+      "org": "National Summer of Code 2026",
+      "desc": "Ranked 27th out of 125 selected nationwide engineering projects for E-VARA & TrustLayer."
+    },
+    {
+      "when": "2026",
+      "title": "Bharatiya Antariksh Hackathon 2026",
+      "org": "ISRO / Space Tech",
+      "desc": "Built GEOShield physics-aware ML pipeline forecasting geostationary energetic electron flux from GOES & OMNI data."
+    },
+    {
+      "when": "2025",
+      "title": "Machine Learning Specialization (3 Courses)",
+      "org": "DeepLearning.AI + Stanford University",
+      "desc": "Supervised ML (Andrew Ng), Advanced Learning Algorithms (Neural Nets & Trees), and Unsupervised Learning, Recommenders & RL."
+    },
+    {
+      "when": "2025",
+      "title": "Cyber & Data Analytics Job Simulations",
+      "org": "Deloitte Australia / Forage",
+      "desc": "Forensic threat hunting, breach containment protocols, executive security reporting, and telemetry pipeline modeling."
+    },
+    {
+      "when": "2024",
+      "title": "Coding for Everyone: C and C++ Specialization",
+      "org": "UC Santa Cruz",
+      "desc": "Memory models, pointers, dynamic allocation, and algorithmic systems programming in C11/C17 and C++."
+    },
+    {
+      "when": "2024",
+      "title": "Python (Basic) & SQL (Basic / Intermediate)",
+      "org": "HackerRank",
+      "desc": "Verified algorithmic problem-solving in Python and relational query optimization in SQL."
+    },
+    {
+      "when": "Honors",
+      "title": "1st Place Cybersecurity Workshop & Best Student",
+      "org": "Academic & Technical Events",
+      "desc": "Awarded First Place in Cybersecurity Workshop and Best Student recognition."
+    }
+  ],
+  "research": [
+    {
+      "when": "Oct 2026",
+      "title": "The Fool's Theorem: Error Gravitation in Long-Horizon Agents",
+      "venue": "Team Auralis · ACI-MATH-2026-FT-REV2 (16 pp.)",
+      "desc": "Proves the exact softmax logit-gap identity A_inv = sigma(Delta + ln(L_u / N)) and dilution threshold N < L_u * e^Delta. Measured on real transformers (RTX 3050): Qwen2.5-0.5B logit gap scales as 0.945 ln N - 4.195 (R^2 = 0.9996, -9.1% across 32x noise) and GPT-2 124M as 0.695 ln N - 2.950 (R^2 = 0.9830).",
+      "url": "https://github.com/Team-Auralis/ACI-Architecture-Framework/blob/main/docs/papers/The_Fools_Theorem.pdf"
+    },
+    {
+      "when": "Oct 2026",
+      "title": "The Softmax Inundation Bound & Generational Context",
+      "venue": "Team Auralis · ACI-Architecture-Framework (9 pp.)",
+      "desc": "Formalizes O(L_u / |S_noise|) attention dilution and introduces OS-inspired 3-tier memory (Gen-0 TTL signature distillation, Gen-1 Attention-Weighted Eviction, Gen-2 Tenured invariants). CCB-001 simulation: 5,099 -> 129 tokens (-97.5%, 33.9x signal ratio); 20-scenario neural agent benchmark: 100.0% pass rate vs 45.0% flat / 35.0% FIFO (-49.5% tokens).",
+      "url": "https://github.com/Team-Auralis/ACI-Architecture-Framework/blob/main/docs/papers/The_Softmax_Inundation_Theorem.pdf"
+    },
+    {
+      "when": "Nov 2026",
+      "title": "Gen-FUTS: Bounded-Context Tree Search for Scientific Discovery",
+      "venue": "Team Auralis · ACI-ERA-GEN-FUTS-2026.1",
+      "desc": "Integrates Google Research ERA Flat UCB Tree Search (PUCT) with 3-tier Generational Context. Across 25 iterations on chaotic Hamiltonian symplectic integrator synthesis: 78.6% context reduction (148 vs 690 tokens), 66.7% fewer invariant violations, 0 vs 7 error gravitation loops, score 0.9950 vs 0.8959.",
+      "url": "https://github.com/Team-Auralis/ACI-Architecture-Framework/blob/main/docs/research/ERA_GENERATIONAL_TREE_SEARCH.md"
+    },
+    {
+      "when": "Oct 2026",
+      "title": "Civilizational Intent Conservation (CIC) & CIC-Bench",
+      "venue": "Team Auralis · Beyond ASI / OCI",
+      "desc": "Studies preserving authorized collective intent in autonomous multi-agent systems without freezing legitimate evolution. Executable benchmark (cic_bench.py) validates 8 scenario families (provenance forgery, objective injection, CP-WBFT Byzantine coalitions, Intent Drift Score, anti-Goodhart reflexive metacritique); ACI-001 Phase B mean 90.45 (SD 2.19, n=1,000).",
+      "url": "https://github.com/Team-Auralis/ACI-Architecture-Framework/blob/main/docs/research/CIVILIZATIONAL_INTENT_CONSERVATION.md"
+    },
+    {
+      "when": "Sep 2026",
+      "title": "Beyond ASI: Artificial Civilization Intelligence (ACI)",
+      "venue": "Team Auralis / Project ORION (10 pp.)",
+      "desc": "Foundational blueprint for Open-Ended Civilizational Intelligence (OCI), second-order cybernetics, Intent-Execution Integrity Binding (I-EIB), and Two-Tier Addressable Memory.",
+      "url": "https://github.com/Team-Auralis/ACI-Architecture-Framework/blob/main/docs/pdfs/Beyond_ASI.pdf"
+    },
+    {
+      "when": "Nov 2026",
+      "title": "PANOPTIS / AgentWatch: Pre-Execution Runtime Hypervisor",
+      "venue": "Shinraya Tech Labs · Whitepaper v3.4.0-Sovereign",
+      "desc": "Inline pre-execution security hypervisor with Dual-Lattice Information Flow Control (IFC), shell/SQL AST sanitization, Ed25519/Merkle inclusion proofs, and Google ADK / Claude Code / MCP hooks. Transparent 80-case CI benchmark: 75.0% attack recall, 0.3 ms p50 latency, 47.5% false-positive rate disclosed.",
+      "url": "https://github.com/Shinraya-Tech-Labs/AgentWatch"
+    },
+    {
+      "when": "2026",
+      "title": "ATLAS V2: Geometry-Aware Retrieval & Preserved Negative Result",
+      "venue": "Shinraya Tech Labs · Reproducible V2 Protocol",
+      "desc": "Controlled ablation of graph & persistent-topology reranking vs cosine similarity on held-out HotpotQA and MuSiQue with local compute-to-data (TIP/S-MCP). Explicitly preserves and publishes the negative result: tested topological reranking did not outperform semantic cosine similarity.",
+      "url": "https://github.com/Shinraya-Tech-Labs/ATLAS"
+    },
+    {
+      "when": "2025 – 2026",
+      "title": "GEOShield: Physics-Informed Space-Weather Electron Flux Forecasting",
+      "venue": "Bharatiya Antariksh Hackathon 2026",
+      "desc": "Physics-aware ML pipeline forecasting geostationary energetic electron flux across 45m, 6h, and 12h horizons using NOAA GOES and NASA OMNI solar wind telemetry.",
+      "url": "https://github.com/SHAURYASANYAL3/GEOshield"
     }
   ],
   "projects": [
     {
+      "name": "ACI-Architecture-Framework",
+      "tag": "Research · Python",
+      "desc": "Tiered Generational Context memory for long-horizon LLM agents — bounds active context so tool output stops crowding out the goal.",
+      "long": "Reference implementation of The Fool's Theorem, Softmax Inundation Bound, Generational Context (Gen-0/Gen-1/Gen-2), Gen-FUTS tree search, and CIC-Bench. Stdlib-only Python with mathematical proofs, pytest suites, and neural transformer benchmarks.",
+      "githubRepo": "Team-Auralis/ACI-Architecture-Framework",
+      "shots": [],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Transformers",
+        "LaTeX",
+        "Benchmarking"
+      ],
+      "url": "https://github.com/Team-Auralis/ACI-Architecture-Framework"
+    },
+    {
+      "name": "AgentWatch",
+      "tag": "AI Security · Rust & Python",
+      "desc": "PANOPTIS (formerly AgentWatch) — inline pre-execution hypervisor & cryptographic attestation engine for autonomous AI agents.",
+      "long": "Published on PyPI (`pip install panoptis`). Intercepts tool actions prior to execution at 0.3 ms p50 latency, enforcing Dual-Lattice Information Flow Control (IFC), AST shell/SQL sanitization, Google ADK / Claude Code / MCP hooks, and tamper-evident Merkle inclusion proofs.",
+      "githubRepo": "Shinraya-Tech-Labs/AgentWatch",
+      "shots": [],
+      "stack": [
+        "Python",
+        "Rust",
+        "TypeScript",
+        "PyPI",
+        "Cryptography"
+      ],
+      "url": "https://github.com/Shinraya-Tech-Labs/AgentWatch",
+      "links": [
+        {
+          "label": "PyPI (panoptis)",
+          "url": "https://pypi.org/project/panoptis/"
+        }
+      ]
+    },
+    {
+      "name": "ATLAS",
+      "tag": "Research · Privacy Compute",
+      "desc": "Experimental geometry-aware retrieval and local compute-to-data with reproducible evaluation and published negative results.",
+      "long": "Privacy-preserving cross-org AI compute and reproducible retrieval research evaluating persistent topology and graph reranking on HotpotQA and MuSiQue, preserving negative empirical outcomes transparently alongside TIP/S-MCP prototypes.",
+      "githubRepo": "Shinraya-Tech-Labs/ATLAS",
+      "shots": [],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Cryptography",
+        "Topology",
+        "WebAssembly"
+      ],
+      "url": "https://github.com/Shinraya-Tech-Labs/ATLAS"
+    },
+    {
       "name": "E-vara",
-      "tag": "Security · AI",
-      "desc": "AI-driven digital reputation defense MVP protecting identities from automated impersonation and synthetic threats.",
-      "long": "E-vara is an AI-driven digital reputation defense platform engineered to protect individual and enterprise identities against automated impersonation, deepfake exposure, and synthetic threat vectors using real-time analysis.",
+      "tag": "Security · TypeScript",
+      "desc": "AI-driven digital reputation defense & entity verification MVP (NSOC 26 Top 27 out of 125 nationwide submissions).",
+      "long": "Comprehensive digital footprint defense system protecting individuals and organizations from automated impersonation, synthetic media spoofing, and phishing vectors, paired with the e-vara-guardian browser extension.",
       "githubRepo": "SHAURYASANYAL3/E-vara",
       "shots": [],
       "stack": [
         "TypeScript",
-        "Python",
-        "PostgreSQL",
-        "PLpgSQL"
+        "React",
+        "Next.js",
+        "FastAPI",
+        "PostgreSQL"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/E-vara"
+      "url": "https://github.com/SHAURYASANYAL3/E-vara",
+      "links": [
+        {
+          "label": "Live MVP",
+          "url": "https://e-vara.vercel.app"
+        }
+      ]
     },
     {
-      "name": "AgentWatch",
-      "tag": "AI Infrastructure · Observability",
-      "desc": "Real-time reasoning auditor and observability platform for AI agents.",
-      "long": "Panoptis / AgentWatch is an autonomous AI agent reasoning auditor and telemetry platform. It catches silent logical failures, invariant violations, and reasoning drifts in multi-step agent execution before actions reach production systems.",
-      "githubRepo": "SHAURYASANYAL3/AgentWatch-landing",
+      "name": "AnyWindows",
+      "tag": "Systems · C++ & Metal",
+      "desc": "Zero-dependency Windows-to-macOS game porter and server-side AI anti-cheat telemetry engine.",
+      "long": "Systems-level ABI translation harness enabling Windows DX11/DX12 binaries to run on Apple Silicon with Metal translation and server-side behavioral anti-cheat telemetry without ring-0 kernel drivers.",
+      "githubRepo": "SHAURYASANYAL3/AnyWindows",
       "shots": [],
       "stack": [
-        "TypeScript",
+        "C++",
+        "C",
+        "Metal",
         "Python",
-        "TailwindCSS"
+        "Reverse Engineering"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/AgentWatch-landing"
+      "url": "https://github.com/SHAURYASANYAL3/AnyWindows"
+    },
+    {
+      "name": "RyuOS",
+      "tag": "OS · C & Linux",
+      "desc": "Custom hardened Debian-based live operating system built with live-build, QEMU virtualization, and low-level C utilities.",
+      "long": "Minimalist, reproducible Linux distribution (<650MB ISO) tailored for security researchers, reverse engineers, and systems developers with custom kernel configs and ephemeral QEMU analysis.",
+      "githubRepo": "SHAURYASANYAL3/RyuOS",
+      "shots": [],
+      "stack": [
+        "C",
+        "Linux",
+        "Debian",
+        "QEMU",
+        "Shell"
+      ],
+      "url": "https://github.com/SHAURYASANYAL3/RyuOS"
+    },
+    {
+      "name": "Astrion",
+      "tag": "Neural AI · C++ & Android",
+      "desc": "2400+ Elo hybrid neural chess engine (ResNet + HalfKP NNUE) with native Android app and UCI support.",
+      "long": "Combines bitboard alpha-beta minimax search with INT8 quantized ResNet and HalfKP NNUE evaluation tensors, sustaining 120,000+ nodes/sec on mobile ARM hardware.",
+      "githubRepo": "Team-Auralis/Astrion",
+      "shots": [],
+      "stack": [
+        "C++",
+        "Python",
+        "TensorFlow",
+        "Kotlin",
+        "Android"
+      ],
+      "url": "https://github.com/Team-Auralis/Astrion"
     },
     {
       "name": "AetherBond",
       "tag": "Networking · Systems",
-      "desc": "High-speed Multi-WAN link aggregation & dual-NIC bonding engine with hardware-level socket steering.",
-      "long": "AetherBond bonds multiple network interfaces (Wi-Fi + Ethernet) to deliver aggregated throughput and instant failover resilience with low-latency socket distribution.",
+      "desc": "High-speed Multi-WAN link aggregation & dual-NIC bonding engine (Wi-Fi + Ethernet) with hardware-level socket steering.",
+      "long": "Bonds multiple physical network interfaces to deliver aggregated bandwidth and seamless sub-second failover resilience with socket-level packet steering.",
       "githubRepo": "SHAURYASANYAL3/AetherBond",
       "shots": [],
       "stack": [
@@ -94,11 +358,57 @@
       "url": "https://github.com/SHAURYASANYAL3/AetherBond"
     },
     {
+      "name": "AetherLauncher",
+      "tag": "Graphics · Android & Vulkan",
+      "desc": "High-performance Minecraft Java mobile runtime & launcher for Android with multi-GPU Vulkan/Zink & Shenandoah GC.",
+      "long": "Mobile JVM runtime engine featuring Mali GPU shader optimizations, Vulkan/Zink graphics translation, Shenandoah low-pause garbage collection, and a dynamic touch HUD.",
+      "githubRepo": "SHAURYASANYAL3/AetherLauncher",
+      "shots": [],
+      "stack": [
+        "Java",
+        "C",
+        "Vulkan",
+        "Android",
+        "GLSL"
+      ],
+      "url": "https://github.com/SHAURYASANYAL3/AetherLauncher"
+    },
+    {
+      "name": "slopgate",
+      "tag": "DevTools · AST Security",
+      "desc": "AST-based PR gatekeeper catching hallucinated AI code, phantom symbols, and test tampering before merge.",
+      "long": "Automated pull-request integrity analyzer from Shinraya Tech Labs that parses AST diffs to catch deleted assertions, mocked-out checks, and phantom imports introduced by AI coding agents.",
+      "githubRepo": "Shinraya-Tech-Labs/slopgate",
+      "shots": [],
+      "stack": [
+        "Python",
+        "AST",
+        "GitHub Actions",
+        "Security"
+      ],
+      "url": "https://github.com/Shinraya-Tech-Labs/slopgate"
+    },
+    {
+      "name": "VEX",
+      "tag": "Build Systems · Rust",
+      "desc": "Blazing-fast incremental build system in Rust hashing file contents instead of timestamps, with a remote cache server.",
+      "long": "Content-addressed build orchestrator written in Rust that skips unchanged build tasks deterministically and ships a shared remote CI cache server.",
+      "githubRepo": "Shinraya-Tech-Labs/VEX",
+      "shots": [],
+      "stack": [
+        "Rust",
+        "CLI",
+        "Build Systems"
+      ],
+      "url": "https://github.com/Shinraya-Tech-Labs/VEX"
+    },
+    {
       "name": "nsoc",
       "tag": "Cybersecurity · Telemetry",
       "desc": "Autonomous Security Operations Center telemetry correlation, sliding-window threat detection, and triage.",
-      "long": "Autonomous SOC telemetry correlation, sliding-window threat detection, and triage platform aggregating security telemetry across infrastructure.",
+      "long": "Correlates distributed system logs via sliding-window anomaly detectors to automate incident triage and threat classification.",
       "githubRepo": "SHAURYASANYAL3/nsoc",
+      "more": true,
       "shots": [],
       "stack": [
         "Python",
@@ -111,9 +421,10 @@
     {
       "name": "KnockMail",
       "tag": "OSINT · Python",
-      "desc": "Next-Gen Email OSINT and Threat Reconnaissance Framework.",
-      "long": "KnockMail v2.0 is a threat reconnaissance framework that verifies deliverability, queries mail server configs, detects spoofing configurations, and enumerates linked infrastructure.",
+      "desc": "KnockMail v2.0 — Next-Gen Email OSINT & Threat Reconnaissance Framework.",
+      "long": "Verifies email deliverability, inspects MX/SPF/DMARC records, detects spoofing postures, and maps associated threat infrastructure.",
       "githubRepo": "SHAURYASANYAL3/KnockMail",
+      "more": true,
       "shots": [],
       "stack": [
         "Python",
@@ -123,50 +434,192 @@
       "url": "https://github.com/SHAURYASANYAL3/KnockMail"
     },
     {
+      "name": "VISION-CLI",
+      "tag": "Security CLI · PyPI",
+      "desc": "Python threat-intelligence CLI on PyPI for leak scanning, phishing analysis, breach lookup, and synthetic media verification.",
+      "long": "Zero-dependency terminal toolkit for blue-teamers and OSINT investigators covering credential leak detection, heuristic phishing scoring, and AI media artifact checks.",
+      "githubRepo": "SHAURYASANYAL3/VISION-CLI",
+      "more": true,
+      "shots": [],
+      "stack": [
+        "Python",
+        "PyPI",
+        "OSINT",
+        "Security"
+      ],
+      "url": "https://github.com/SHAURYASANYAL3/VISION-CLI"
+    },
+    {
+      "name": "GEOshield",
+      "tag": "Space Weather · ML",
+      "desc": "Physics-aware ML pipeline forecasting geostationary energetic electron flux using NOAA GOES and NASA OMNI data.",
+      "long": "Predicts radiation-belt dynamics at 45m, 6h, and 12h horizons using solar wind IMF Bz features and diffusion-advection physics constraints (Bharatiya Antariksh Hackathon 2026).",
+      "githubRepo": "SHAURYASANYAL3/GEOshield",
+      "more": true,
+      "shots": [],
+      "stack": [
+        "Python",
+        "TypeScript",
+        "Jupyter Notebook",
+        "Physics ML"
+      ],
+      "url": "https://github.com/SHAURYASANYAL3/GEOshield"
+    },
+    {
+      "name": "AegisMail",
+      "tag": "Forensics · Email Security",
+      "desc": "Forensic email security pipeline, RFC 5322 header inspection, and automated phishing attack analyzer.",
+      "long": "Parses raw MIME/RFC 5322 headers, DKIM/ARC chains, and embedded payload indicators to produce forensic phishing verdicts.",
+      "githubRepo": "SHAURYASANYAL3/AegisMail",
+      "more": true,
+      "shots": [],
+      "stack": [
+        "Python",
+        "Security",
+        "Forensics"
+      ],
+      "url": "https://github.com/SHAURYASANYAL3/AegisMail"
+    },
+    {
+      "name": "Ayuvani",
+      "tag": "Civic Health · Telugu AI",
+      "desc": "Telugu WhatsApp Health Ally & Real-Time Aarogyasri Hospital Admission Navigator for Visakhapatnam.",
+      "long": "Multimodal prescription OCR with native spoken Telugu (te-IN) medication voice reminders and a live 15-hospital Visakhapatnam Aarogyasri desk verification tracker.",
+      "githubRepo": "SHAURYASANYAL3/Ayuvani",
+      "more": true,
+      "shots": [],
+      "stack": [
+        "TypeScript",
+        "React",
+        "Gemini Vision",
+        "Web Speech API"
+      ],
+      "url": "https://github.com/SHAURYASANYAL3/Ayuvani"
+    },
+    {
       "name": "SafeRoute",
-      "tag": "Safety · Routing",
+      "tag": "Safety · Geospatial",
       "desc": "Adaptive municipal student safety and dynamic routing coordination system.",
-      "long": "Adaptive municipal student safety and dynamic routing coordination system built for real-world environments with geofence monitoring and incident alerting.",
+      "long": "Computes safer transit corridors using ambient risk signals, geofence monitoring, and automated emergency telemetry.",
       "githubRepo": "SHAURYASANYAL3/SafeRoute",
       "more": true,
       "shots": [],
       "stack": [
         "TypeScript",
         "JavaScript",
-        "CSS"
+        "Geospatial"
       ],
       "url": "https://github.com/SHAURYASANYAL3/SafeRoute"
     },
     {
+      "name": "header-hound",
+      "tag": "Security · HTTP/TLS",
+      "desc": "High-throughput HTTP security header analyzer, CSP auditor, and TLS cipher suite verification scanner.",
+      "long": "Audits HSTS, CSP, X-Frame-Options, and TLS cipher posture across web targets at high concurrency.",
+      "githubRepo": "SHAURYASANYAL3/header-hound",
+      "more": true,
+      "shots": [],
+      "stack": [
+        "Python",
+        "TLS",
+        "HTTP"
+      ],
+      "url": "https://github.com/SHAURYASANYAL3/header-hound"
+    },
+    {
+      "name": "PaperMeet",
+      "tag": "Research · P2P LaTeX",
+      "desc": "Peer-to-peer research paper discussion hub and collaborative LaTeX review tool.",
+      "long": "Lightweight peer-to-peer annotation and collaborative review environment built for technical papers and LaTeX manuscripts.",
+      "githubRepo": "SHAURYASANYAL3/PaperMeet",
+      "more": true,
+      "shots": [],
+      "stack": [
+        "TypeScript",
+        "LaTeX",
+        "WebRTC"
+      ],
+      "url": "https://github.com/SHAURYASANYAL3/PaperMeet"
+    },
+    {
+      "name": "ElectionGuide-AI",
+      "tag": "Civic Tech · AI",
+      "desc": "Bilingual civic education chatbot and polling station locator for Indian elections.",
+      "long": "Accessible bilingual assistant helping voters locate polling stations and understand election procedures.",
+      "githubRepo": "SHAURYASANYAL3/ElectionGuide-AI",
+      "more": true,
+      "shots": [],
+      "stack": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "url": "https://github.com/SHAURYASANYAL3/ElectionGuide-AI"
+    },
+    {
+      "name": "SmartSurvivalRPG",
+      "tag": "Game Engine · Java",
+      "desc": "Procedural 2D/Minecraft survival-horror RPG engine in Java with custom collision physics & 5,000+ downloads.",
+      "long": "Features custom entity AI state machines, procedural dungeon generation, and sound-reactive monster aggro with 5,000+ downloads on SpigotMC.",
+      "githubRepo": "SHAURYASANYAL3/SmartSurvivalRPG",
+      "more": true,
+      "shots": [],
+      "stack": [
+        "Java",
+        "SpigotMC",
+        "Entity AI"
+      ],
+      "url": "https://github.com/SHAURYASANYAL3/SmartSurvivalRPG"
+    },
+    {
+      "name": "webcmd",
+      "tag": "AI Infra · Browser",
+      "desc": "Browser infrastructure that learns site actions and cuts autonomous agent token spend by up to 90%.",
+      "long": "Replaces verbose DOM scraping with learned structured command abstractions for browser-using AI agents.",
+      "githubRepo": "SHAURYASANYAL3/webcmd",
+      "more": true,
+      "shots": [],
+      "stack": [
+        "TypeScript",
+        "Python",
+        "Browser Infra"
+      ],
+      "url": "https://github.com/SHAURYASANYAL3/webcmd"
+    },
+    {
       "name": "fool-portfolio",
-      "tag": "3D Graphics · Web",
+      "tag": "3D Graphics · Three.js",
       "desc": "3D Cyber-Neural systems architecture portfolio and interactive graphics experience built with Three.js.",
-      "long": "Cyber-neural interactive 3D web experience showcasing full-stack capabilities, graphics shaders, and system design.",
+      "long": "Previous React 19 + Three.js WebGL interactive portfolio featuring a 3D quantum core, shockwaves, and FOOL-CLI.",
       "githubRepo": "SHAURYASANYAL3/fool-portfolio",
       "more": true,
       "shots": [],
       "stack": [
         "TypeScript",
         "Three.js",
-        "GLSL",
-        "HTML"
+        "React",
+        "GLSL"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/fool-portfolio"
+      "url": "https://fool-portfolio.vercel.app/"
     }
   ],
   "talks": [],
   "wallRepos": [
     [
-      "SHAURYASANYAL3/AetherBond",
+      "Team-Auralis/ACI-Architecture-Framework",
       2
     ],
     [
-      "SHAURYASANYAL3/nsoc",
+      "Shinraya-Tech-Labs/AgentWatch",
       2
+    ],
+    [
+      "SHAURYASANYAL3/AetherBond",
+      1
     ],
     [
       "SHAURYASANYAL3/KnockMail",
-      2
+      1
     ]
   ],
   "siteStack": [

@@ -3,10 +3,10 @@
  "followers": 6,
  "profile": "https://github.com/SHAURYASANYAL3",
  "stars": {
-  "total": 17,
-  "own": 17,
+  "total": 14,
+  "own": 14,
   "marketplace": 0,
-  "repositoryCount": 31,
+  "repositoryCount": 14,
   "scope": "Public owned non-fork repositories",
   "repositories": [
    {
@@ -28,12 +28,6 @@
     "extra": false
    },
    {
-    "name": "SHAURYASANYAL3/SafeRoute",
-    "url": "https://github.com/SHAURYASANYAL3/SafeRoute",
-    "stars": 3,
-    "extra": false
-   },
-   {
     "name": "SHAURYASANYAL3/SHAURYASANYAL3.github.io",
     "url": "https://github.com/SHAURYASANYAL3/SHAURYASANYAL3.github.io",
     "stars": 3,
@@ -43,9 +37,9 @@
  },
  "contributions": {
   "from": "2026-01-01",
-  "to": "2026-11-25",
+  "to": "2026-12-03",
   "year": 2026,
-  "total": 7808,
+  "total": 7828,
   "source": "GitHub GraphQL contributionCalendar",
   "days": [
    {
@@ -1535,12 +1529,12 @@
    },
    {
     "date": "2026-10-25",
-    "count": 460,
+    "count": 461,
     "level": 4
    },
    {
     "date": "2026-10-26",
-    "count": 24,
+    "count": 25,
     "level": 1
    },
    {
@@ -1692,11 +1686,51 @@
     "date": "2026-11-25",
     "count": 2,
     "level": 1
+   },
+   {
+    "date": "2026-11-26",
+    "count": 7,
+    "level": 1
+   },
+   {
+    "date": "2026-11-27",
+    "count": 3,
+    "level": 1
+   },
+   {
+    "date": "2026-11-28",
+    "count": 3,
+    "level": 1
+   },
+   {
+    "date": "2026-11-29",
+    "count": 0,
+    "level": 0
+   },
+   {
+    "date": "2026-11-30",
+    "count": 0,
+    "level": 0
+   },
+   {
+    "date": "2026-12-01",
+    "count": 1,
+    "level": 1
+   },
+   {
+    "date": "2026-12-02",
+    "count": 4,
+    "level": 1
+   },
+   {
+    "date": "2026-12-03",
+    "count": 0,
+    "level": 0
    }
   ]
  },
  "sources": [
   "GitHub REST + GraphQL via gh"
  ],
- "fetchedAt": "2026-11-25T18:44:02.753Z"
+ "fetchedAt": "2026-12-03T13:32:40.312Z"
 }

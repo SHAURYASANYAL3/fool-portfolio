@@ -1,18 +1,12 @@
 {
  "from": "2026-01-01",
- "to": "2026-11-25",
- "fetchedAt": "2026-11-25T18:44:02.753Z",
+ "to": "2026-12-03",
+ "fetchedAt": "2026-12-03T13:32:40.312Z",
  "scope": "GitHub-attributed public commit contributions per repository and month",
  "months": [
   {
    "month": "2026-01",
-   "top": [
-    {
-     "repo": "fatty-liver-risk-detector",
-     "owner": "SHAURYASANYAL3",
-     "commits": 22
-    }
-   ]
+   "top": []
   },
   {
    "month": "2026-02",
@@ -25,11 +19,6 @@
      "repo": "E-vara",
      "owner": "SHAURYASANYAL3",
      "commits": 124
-    },
-    {
-     "repo": "Ayuvani",
-     "owner": "SHAURYASANYAL3",
-     "commits": 120
     },
     {
      "repo": "AegisMail",
@@ -45,6 +34,11 @@
      "repo": "e-vara-guardian",
      "owner": "SHAURYASANYAL3",
      "commits": 64
+    },
+    {
+     "repo": "SHAURYASANYAL3",
+     "owner": "SHAURYASANYAL3",
+     "commits": 1
     }
    ]
   },
@@ -55,11 +49,6 @@
      "repo": "E-vara",
      "owner": "SHAURYASANYAL3",
      "commits": 211
-    },
-    {
-     "repo": "Ayuvani",
-     "owner": "SHAURYASANYAL3",
-     "commits": 179
     },
     {
      "repo": "AegisMail",
@@ -75,6 +64,11 @@
      "repo": "ElectionGuide-AI",
      "owner": "SHAURYASANYAL3",
      "commits": 32
+    },
+    {
+     "repo": "e-vara-guardian",
+     "owner": "SHAURYASANYAL3",
+     "commits": 31
     }
    ]
   },
@@ -97,14 +91,14 @@
      "commits": 144
     },
     {
-     "repo": "Ayuvani",
-     "owner": "SHAURYASANYAL3",
-     "commits": 143
-    },
-    {
      "repo": "RyuOS",
      "owner": "SHAURYASANYAL3",
      "commits": 51
+    },
+    {
+     "repo": "AgentWatch",
+     "owner": "Shinraya-Tech-Labs",
+     "commits": 8
     }
    ]
   },
@@ -117,16 +111,6 @@
      "commits": 241
     },
     {
-     "repo": "GEOshield",
-     "owner": "SHAURYASANYAL3",
-     "commits": 108
-    },
-    {
-     "repo": "Ayuvani",
-     "owner": "SHAURYASANYAL3",
-     "commits": 60
-    },
-    {
      "repo": "AgentWatch-rust",
      "owner": "SHAURYASANYAL3",
      "commits": 59
@@ -135,6 +119,16 @@
      "repo": "AegisMail",
      "owner": "SHAURYASANYAL3",
      "commits": 58
+    },
+    {
+     "repo": "AgentWatch",
+     "owner": "Shinraya-Tech-Labs",
+     "commits": 6
+    },
+    {
+     "repo": "SHAURYASANYAL3",
+     "owner": "SHAURYASANYAL3",
+     "commits": 2
     }
    ]
   },
@@ -145,11 +139,6 @@
      "repo": "AgentWatch-rust",
      "owner": "SHAURYASANYAL3",
      "commits": 138
-    },
-    {
-     "repo": "Ayuvani",
-     "owner": "SHAURYASANYAL3",
-     "commits": 137
     },
     {
      "repo": "AegisMail",
@@ -165,6 +154,11 @@
      "repo": "Forge-Lens",
      "owner": "voidswift",
      "commits": 40
+    },
+    {
+     "repo": "VISION-CLI",
+     "owner": "SHAURYASANYAL3",
+     "commits": 19
     }
    ]
   },
@@ -175,11 +169,6 @@
      "repo": "AgentWatch-rust",
      "owner": "SHAURYASANYAL3",
      "commits": 140
-    },
-    {
-     "repo": "Ayuvani",
-     "owner": "SHAURYASANYAL3",
-     "commits": 139
     },
     {
      "repo": "AegisMail",
@@ -195,6 +184,11 @@
      "repo": "orion",
      "owner": "Team-Auralis",
      "commits": 114
+    },
+    {
+     "repo": "MEOWCODE",
+     "owner": "Shinraya-Tech-Labs",
+     "commits": 16
     }
    ]
   },
@@ -222,20 +216,15 @@
      "commits": 124
     },
     {
-     "repo": "Ayuvani",
-     "owner": "SHAURYASANYAL3",
-     "commits": 122
+     "repo": "ACI-Architecture-Framework",
+     "owner": "Team-Auralis",
+     "commits": 44
     }
    ]
   },
   {
    "month": "2026-10",
    "top": [
-    {
-     "repo": "Ayuvani",
-     "owner": "SHAURYASANYAL3",
-     "commits": 104
-    },
     {
      "repo": "AegisMail",
      "owner": "SHAURYASANYAL3",
@@ -255,6 +244,11 @@
      "repo": "Astrion",
      "owner": "Team-Auralis",
      "commits": 90
+    },
+    {
+     "repo": "AgentWatch",
+     "owner": "Shinraya-Tech-Labs",
+     "commits": 45
     }
    ]
   },
@@ -272,19 +266,29 @@
      "commits": 15
     },
     {
-     "repo": "AetherBond",
+     "repo": "AgentWatch-rust",
      "owner": "SHAURYASANYAL3",
-     "commits": 5
+     "commits": 4
+    },
+    {
+     "repo": "E-vara",
+     "owner": "SHAURYASANYAL3",
+     "commits": 4
     },
     {
      "repo": "Astrion",
      "owner": "Team-Auralis",
      "commits": 4
-    },
+    }
+   ]
+  },
+  {
+   "month": "2026-12",
+   "top": [
     {
-     "repo": "Ayuvani",
+     "repo": "anypods",
      "owner": "SHAURYASANYAL3",
-     "commits": 4
+     "commits": 5
     }
    ]
   }
