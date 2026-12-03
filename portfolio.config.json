@@ -214,7 +214,7 @@
       "title": "GEOShield: Physics-Informed Space-Weather Electron Flux Forecasting",
       "venue": "Bharatiya Antariksh Hackathon 2026",
       "desc": "Physics-aware ML pipeline forecasting geostationary energetic electron flux across 45m, 6h, and 12h horizons using NOAA GOES and NASA OMNI solar wind telemetry.",
-      "url": "https://github.com/SHAURYASANYAL3/GEOshield"
+      "url": "https://ge-oshield.vercel.app"
     }
   ],
   "projects": [
@@ -344,7 +344,7 @@
     },
     {
       "name": "AetherBond",
-      "tag": "Networking · Systems",
+      "tag": "Networking · Systems (Private)",
       "desc": "High-speed Multi-WAN link aggregation & dual-NIC bonding engine (Wi-Fi + Ethernet) with hardware-level socket steering.",
       "long": "Bonds multiple physical network interfaces to deliver aggregated bandwidth and seamless sub-second failover resilience with socket-level packet steering.",
       "githubRepo": "SHAURYASANYAL3/AetherBond",
@@ -355,11 +355,11 @@
         "Networking",
         "JavaScript"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/AetherBond"
+      "url": null
     },
     {
       "name": "AetherLauncher",
-      "tag": "Graphics · Android & Vulkan",
+      "tag": "Graphics · Android & Vulkan (Private)",
       "desc": "High-performance Minecraft Java mobile runtime & launcher for Android with multi-GPU Vulkan/Zink & Shenandoah GC.",
       "long": "Mobile JVM runtime engine featuring Mali GPU shader optimizations, Vulkan/Zink graphics translation, Shenandoah low-pause garbage collection, and a dynamic touch HUD.",
       "githubRepo": "SHAURYASANYAL3/AetherLauncher",
@@ -371,7 +371,7 @@
         "Android",
         "GLSL"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/AetherLauncher"
+      "url": null
     },
     {
       "name": "slopgate",
@@ -404,7 +404,7 @@
     },
     {
       "name": "nsoc",
-      "tag": "Cybersecurity · Telemetry",
+      "tag": "Cybersecurity · Telemetry (Private)",
       "desc": "Autonomous Security Operations Center telemetry correlation, sliding-window threat detection, and triage.",
       "long": "Correlates distributed system logs via sliding-window anomaly detectors to automate incident triage and threat classification.",
       "githubRepo": "SHAURYASANYAL3/nsoc",
@@ -416,11 +416,11 @@
         "HTML",
         "CSS"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/nsoc"
+      "url": null
     },
     {
       "name": "KnockMail",
-      "tag": "OSINT · Python",
+      "tag": "OSINT · Python (Private)",
       "desc": "KnockMail v2.0 — Next-Gen Email OSINT & Threat Reconnaissance Framework.",
       "long": "Verifies email deliverability, inspects MX/SPF/DMARC records, detects spoofing postures, and maps associated threat infrastructure.",
       "githubRepo": "SHAURYASANYAL3/KnockMail",
@@ -431,7 +431,7 @@
         "OSINT",
         "Networking"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/KnockMail"
+      "url": null
     },
     {
       "name": "VISION-CLI",
@@ -447,7 +447,13 @@
         "OSINT",
         "Security"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/VISION-CLI"
+      "url": "https://github.com/SHAURYASANYAL3/VISION-CLI",
+      "links": [
+        {
+          "label": "PyPI (vision-cli)",
+          "url": "https://pypi.org/project/vision-cli/"
+        }
+      ]
     },
     {
       "name": "GEOshield",
@@ -463,7 +469,7 @@
         "Jupyter Notebook",
         "Physics ML"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/GEOshield"
+      "url": "https://ge-oshield.vercel.app"
     },
     {
       "name": "AegisMail",
@@ -494,7 +500,7 @@
         "Gemini Vision",
         "Web Speech API"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/Ayuvani"
+      "url": "https://arogya-two-bice.vercel.app/"
     },
     {
       "name": "SafeRoute",
@@ -509,11 +515,11 @@
         "JavaScript",
         "Geospatial"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/SafeRoute"
+      "url": "https://safe-route-wheat.vercel.app"
     },
     {
       "name": "header-hound",
-      "tag": "Security · HTTP/TLS",
+      "tag": "Security · HTTP/TLS (Private)",
       "desc": "High-throughput HTTP security header analyzer, CSP auditor, and TLS cipher suite verification scanner.",
       "long": "Audits HSTS, CSP, X-Frame-Options, and TLS cipher posture across web targets at high concurrency.",
       "githubRepo": "SHAURYASANYAL3/header-hound",
@@ -524,11 +530,11 @@
         "TLS",
         "HTTP"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/header-hound"
+      "url": null
     },
     {
       "name": "PaperMeet",
-      "tag": "Research · P2P LaTeX",
+      "tag": "Research · P2P LaTeX (Private)",
       "desc": "Peer-to-peer research paper discussion hub and collaborative LaTeX review tool.",
       "long": "Lightweight peer-to-peer annotation and collaborative review environment built for technical papers and LaTeX manuscripts.",
       "githubRepo": "SHAURYASANYAL3/PaperMeet",
@@ -539,7 +545,7 @@
         "LaTeX",
         "WebRTC"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/PaperMeet"
+      "url": null
     },
     {
       "name": "ElectionGuide-AI",
@@ -554,7 +560,13 @@
         "HTML",
         "CSS"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/ElectionGuide-AI"
+      "url": "https://github.com/SHAURYASANYAL3/ElectionGuide-AI",
+      "links": [
+        {
+          "label": "Live App",
+          "url": "https://election-guide-ai-kappa.vercel.app"
+        }
+      ]
     },
     {
       "name": "SmartSurvivalRPG",
@@ -584,7 +596,13 @@
         "Python",
         "Browser Infra"
       ],
-      "url": "https://github.com/SHAURYASANYAL3/webcmd"
+      "url": "https://github.com/SHAURYASANYAL3/webcmd",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://webcmd.dev"
+        }
+      ]
     },
     {
       "name": "fool-portfolio",
@@ -614,11 +632,11 @@
       2
     ],
     [
-      "SHAURYASANYAL3/AetherBond",
+      "Shinraya-Tech-Labs/ATLAS",
       1
     ],
     [
-      "SHAURYASANYAL3/KnockMail",
+      "SHAURYASANYAL3/AnyWindows",
       1
     ]
   ],

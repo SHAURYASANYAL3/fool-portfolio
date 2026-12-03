@@ -1,6 +1,6 @@
 {
  "owner": "SHAURYASANYAL3",
- "fetchedAt": "2026-12-03T13:32:40.312Z",
+ "fetchedAt": "2026-12-03T13:59:14.028Z",
  "about": {
   "repo": "SHAURYASANYAL3",
   "facts": [
@@ -333,9 +333,9 @@
   },
   {
    "repo": "aetherbond",
-   "url": "https://github.com/SHAURYASANYAL3/AetherBond",
+   "url": null,
    "description": "High-speed Multi-WAN link aggregation & dual-NIC bonding engine (Wi-Fi + Ethernet) with hardware-level socket steering.",
-   "tag": "Networking · Systems",
+   "tag": "Networking · Systems (Private)",
    "stars": 0,
    "language": "Python",
    "pushed": "2026-11-12",
@@ -367,15 +367,14 @@
     "steering.",
     "",
     "Built with Python · C · Networking · JavaScript",
-    "",
-    "[Visit](https://github.com/SHAURYASANYAL3/AetherBond)"
+    ""
    ]
   },
   {
    "repo": "aetherlauncher",
-   "url": "https://github.com/SHAURYASANYAL3/AetherLauncher",
+   "url": null,
    "description": "High-performance Minecraft Java mobile runtime & launcher for Android with multi-GPU Vulkan/Zink & Shenandoah GC.",
-   "tag": "Graphics · Android & Vulkan",
+   "tag": "Graphics · Android & Vulkan (Private)",
    "stars": 0,
    "language": "Java",
    "pushed": "2026-11-08",
@@ -408,8 +407,7 @@
     "and a dynamic touch HUD.",
     "",
     "Built with Java · C · Vulkan · Android · GLSL",
-    "",
-    "[Visit](https://github.com/SHAURYASANYAL3/AetherLauncher)"
+    ""
    ]
   },
   {
@@ -492,9 +490,9 @@
   },
   {
    "repo": "nsoc",
-   "url": "https://github.com/SHAURYASANYAL3/nsoc",
+   "url": null,
    "description": "Autonomous Security Operations Center telemetry correlation, sliding-window threat detection, and triage.",
-   "tag": "Cybersecurity · Telemetry",
+   "tag": "Cybersecurity · Telemetry (Private)",
    "stars": 0,
    "language": "JavaScript",
    "pushed": "2026-12-03",
@@ -525,15 +523,14 @@
     "automate incident triage and threat classification.",
     "",
     "Built with Python · JavaScript · HTML · CSS",
-    "",
-    "[Visit](https://github.com/SHAURYASANYAL3/nsoc)"
+    ""
    ]
   },
   {
    "repo": "knockmail",
-   "url": "https://github.com/SHAURYASANYAL3/KnockMail",
+   "url": null,
    "description": "KnockMail v2.0 — Next-Gen Email OSINT & Threat Reconnaissance Framework.",
-   "tag": "OSINT · Python",
+   "tag": "OSINT · Python (Private)",
    "stars": 0,
    "language": "Python",
    "pushed": "2026-11-13",
@@ -563,8 +560,7 @@
     "spoofing postures, and maps associated threat infrastructure.",
     "",
     "Built with Python · OSINT · Networking",
-    "",
-    "[Visit](https://github.com/SHAURYASANYAL3/KnockMail)"
+    ""
    ]
   },
   {
@@ -604,12 +600,13 @@
     "",
     "Built with Python · PyPI · OSINT · Security",
     "",
-    "[Visit](https://github.com/SHAURYASANYAL3/VISION-CLI)"
+    "[Visit](https://github.com/SHAURYASANYAL3/VISION-CLI)",
+    "[PyPI (vision-cli)](https://pypi.org/project/vision-cli/)"
    ]
   },
   {
    "repo": "geoshield",
-   "url": "https://github.com/SHAURYASANYAL3/GEOshield",
+   "url": "https://ge-oshield.vercel.app",
    "description": "Physics-aware ML pipeline forecasting geostationary energetic electron flux using NOAA GOES and NASA OMNI data.",
    "tag": "Space Weather · ML",
    "stars": 0,
@@ -644,7 +641,7 @@
     "",
     "Built with Python · TypeScript · Jupyter Notebook · Physics ML",
     "",
-    "[Visit](https://github.com/SHAURYASANYAL3/GEOshield)"
+    "[Visit](https://ge-oshield.vercel.app)"
    ]
   },
   {
@@ -687,7 +684,7 @@
   },
   {
    "repo": "ayuvani",
-   "url": "https://github.com/SHAURYASANYAL3/Ayuvani",
+   "url": "https://arogya-two-bice.vercel.app/",
    "description": "Telugu WhatsApp Health Ally & Real-Time Aarogyasri Hospital Admission Navigator for Visakhapatnam.",
    "tag": "Civic Health · Telugu AI",
    "stars": 0,
@@ -722,12 +719,12 @@
     "",
     "Built with TypeScript · React · Gemini Vision · Web Speech API",
     "",
-    "[Visit](https://github.com/SHAURYASANYAL3/Ayuvani)"
+    "[Visit](https://arogya-two-bice.vercel.app/)"
    ]
   },
   {
    "repo": "saferoute",
-   "url": "https://github.com/SHAURYASANYAL3/SafeRoute",
+   "url": "https://safe-route-wheat.vercel.app",
    "description": "Adaptive municipal student safety and dynamic routing coordination system.",
    "tag": "Safety · Geospatial",
    "stars": 0,
@@ -760,14 +757,14 @@
     "",
     "Built with TypeScript · JavaScript · Geospatial",
     "",
-    "[Visit](https://github.com/SHAURYASANYAL3/SafeRoute)"
+    "[Visit](https://safe-route-wheat.vercel.app)"
    ]
   },
   {
    "repo": "header-hound",
-   "url": "https://github.com/SHAURYASANYAL3/header-hound",
+   "url": null,
    "description": "High-throughput HTTP security header analyzer, CSP auditor, and TLS cipher suite verification scanner.",
-   "tag": "Security · HTTP/TLS",
+   "tag": "Security · HTTP/TLS (Private)",
    "stars": 0,
    "language": "Python",
    "pushed": "2026-11-03",
@@ -797,15 +794,14 @@
     "at high concurrency.",
     "",
     "Built with Python · TLS · HTTP",
-    "",
-    "[Visit](https://github.com/SHAURYASANYAL3/header-hound)"
+    ""
    ]
   },
   {
    "repo": "papermeet",
-   "url": "https://github.com/SHAURYASANYAL3/PaperMeet",
+   "url": null,
    "description": "Peer-to-peer research paper discussion hub and collaborative LaTeX review tool.",
-   "tag": "Research · P2P LaTeX",
+   "tag": "Research · P2P LaTeX (Private)",
    "stars": 0,
    "language": "C++",
    "pushed": "2026-11-03",
@@ -835,8 +831,7 @@
     "built for technical papers and LaTeX manuscripts.",
     "",
     "Built with TypeScript · LaTeX · WebRTC",
-    "",
-    "[Visit](https://github.com/SHAURYASANYAL3/PaperMeet)"
+    ""
    ]
   },
   {
@@ -874,7 +869,8 @@
     "",
     "Built with JavaScript · HTML · CSS",
     "",
-    "[Visit](https://github.com/SHAURYASANYAL3/ElectionGuide-AI)"
+    "[Visit](https://github.com/SHAURYASANYAL3/ElectionGuide-AI)",
+    "[Live App](https://election-guide-ai-kappa.vercel.app)"
    ]
   },
   {
@@ -950,7 +946,8 @@
     "",
     "Built with TypeScript · Python · Browser Infra",
     "",
-    "[Visit](https://github.com/SHAURYASANYAL3/webcmd)"
+    "[Visit](https://github.com/SHAURYASANYAL3/webcmd)",
+    "[Website](https://webcmd.dev)"
    ]
   },
   {
@@ -960,14 +957,14 @@
    "tag": "3D Graphics · Three.js",
    "stars": 3,
    "language": "JavaScript",
-   "pushed": "2026-11-25",
+   "pushed": "2026-12-03",
    "forks": 0,
    "watchers": 0,
    "issues": 0,
    "license": null,
    "created": "2026-04-03",
    "branch": "main",
-   "commits": 5,
+   "commits": 6,
    "files": 55,
    "counts": {},
    "github": "https://github.com/SHAURYASANYAL3/fool-portfolio",
@@ -1471,7 +1468,7 @@
    "title": "GEOShield: Physics-Informed Space-Weather Electron Flux Forecasting",
    "venue": "Bharatiya Antariksh Hackathon 2026",
    "desc": "Physics-aware ML pipeline forecasting geostationary energetic electron flux across 45m, 6h, and 12h horizons using NOAA GOES and NASA OMNI solar wind telemetry.",
-   "url": "https://github.com/SHAURYASANYAL3/GEOshield"
+   "url": "https://ge-oshield.vercel.app"
   }
  ],
  "talks": [],

@@ -44,10 +44,17 @@ export function createArchive(host, themes, { stats = {}, thumbs = {}, current =
       const li = make("li");
       const button = make("button", "arc-card");
       button.type = "button";
-      button.setAttribute("aria-label", `${theme.name}. ${theme.description}.${theme.included ? " Ships with Omarchy." : ""}`);
+      button.setAttribute("aria-label", `${theme.name}. ${theme.description}.${theme.included ? " Built-in theme." : ""}`);
       button.setAttribute("aria-pressed", "false");
       const img = make("img");
-      img.src = thumbs[theme.slug] || theme.image;
+      const thumbSrc = thumbs[theme.slug] || theme.image;
+      if (thumbSrc) {
+        img.src = thumbSrc;
+      } else {
+        const label = String(theme.name || "").replace(/[<>&"]/g, "");
+        const tag = String(theme.note || "").replace(/[<>&"]/g, "");
+        img.src = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#141315"/><rect x="14" y="14" width="292" height="152" rx="6" fill="none" stroke="#3a373d" stroke-width="1"/><text x="26" y="44" fill="#d8d1cc" font-family="monospace" font-size="16" font-weight="600">${label}</text><text x="26" y="68" fill="#7d8581" font-family="monospace" font-size="11">${tag}</text></svg>`)}`;
+      }
       img.alt = "";
       img.loading = "lazy";
       img.decoding = "async";
@@ -72,7 +79,7 @@ export function createArchive(host, themes, { stats = {}, thumbs = {}, current =
       if (theme.included) {
         const badge = make("span", "arc-badge");
         badge.setAttribute("aria-hidden", "true");
-        badge.dataset.tip = "ships with Omarchy";
+        badge.dataset.tip = "built-in theme";
         badge.append(make("i", "arc-omarchy"));
         shot.append(badge);
       }

@@ -265,114 +265,134 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               {paragraph}
             </p>
           ))}
-"""
-Dynamic Multi-NIC Chunk Distribution and Tail Racing Engine
-Schedules byte-ranges across heterogeneous network links with dynamic work-stealing
-and latency-adaptive tail-end chunk racing.
-"""
-from __future__ import annotations
-import json
-import logging
-import os
+import multiprocessing
+import psutil
 import time
-from dataclasses import asdict, dataclass, field
-from threading import Lock
-from typing import Dict, List, Optional
-logger = logging.getLogger("aetherbond.chunk")
-CHUNK_STATUS_PENDING = "pending"
-CHUNK_STATUS_DOWNLOADING = "downloading"
-CHUNK_STATUS_COMPLETED = "completed"
-CHUNK_STATUS_FAILED = "failed"
-@dataclass
-class Chunk:
-    id: int
-    start: int
-    end: int
-    downloaded: int = 0
-    status: str = CHUNK_STATUS_PENDING
-    assigned_adapter: Optional[str] = None
-    assigned_time: float = 0.0
-    completed_time: float = 0.0
-    retries: int = 0
-    @property
-    def total_bytes(self) -> int:
-        return self.end - self.start + 1
-    @property
-    def remaining_bytes(self) -> int:
-        return max(0, self.total_bytes - self.downloaded)
-    @property
-    def is_finished(self) -> bool:
-        return self.status == CHUNK_STATUS_COMPLETED or (self.downloaded >= self.total_bytes)
-class ChunkEngine:
-    """Manages chunk partitioning, dynamic allocation, and speculative racing."""
-    def __init__(self, total_size: int, chunk_size: Optional[int] = None):
-        self.total_size = total_size
-        self.chunk_size = chunk_size or self._calculate_optimal_chunk_size(total_size)
-        self.chunks: List[Chunk] = []
-        self.lock = Lock()
-        self._init_chunks()
-    def _calculate_optimal_chunk_size(self, total_bytes: int) -> int:
-        # Scale chunk size dynamically to balance multi-NIC parallelism and HTTP overhead
-        if total_bytes < 5 * 1024 * 1024:          # < 5 MB: 512 KB chunks
-            return 512 * 1024
-        elif total_bytes < 50 * 1024 * 1024:       # < 50 MB: 2 MB chunks
-            return 2 * 1024 * 1024
-        elif total_bytes < 500 * 1024 * 1024:      # < 500 MB: 8 MB chunks
-            return 8 * 1024 * 1024
-        elif total_bytes < 5 * 1024 * 1024 * 1024: # < 5 GB: 16 MB chunks
-            return 16 * 1024 * 1024
-        else:                                      # >= 5 GB: 32 MB chunks
-            return 32 * 1024 * 1024
-    def _init_chunks(self) -> None:
-        if self.total_size <= 0:
-            return
-        chunk_id = 0
-        current = 0
-        while current < self.total_size:
-            end = min(current + self.chunk_size - 1, self.total_size - 1)
-# -*- coding: utf-8 -*-
-"""
-Terminal visual styles, ANSI colors, and cyberpunk banner.
-"""
+import os
+import sys
+import threading
+# --- ANSI Colors for Terminal Output ---
 class Colors:
-    RESET   = '\033[0m'
-    BOLD    = '\033[1m'
-    DIM     = '\033[2m'
-    # Foreground
-    RED     = '\033[91m'
-    GREEN   = '\033[92m'
-    YELLOW  = '\033[93m'
-    BLUE    = '\033[94m'
-    MAGENTA = '\033[95m'
-    CYAN    = '\033[96m'
-    WHITE   = '\033[97m'
-    GRAY    = '\033[90m'
-    # Badges
-    TAG_INFO = f"{CYAN}[*]{RESET}"
-    TAG_SUCCESS = f"{GREEN}[+]{RESET}"
-    TAG_WARN = f"{YELLOW}[!]{RESET}"
-    TAG_FAIL = f"{RED}[-]{RESET}"
-    TAG_OSINT = f"{MAGENTA}[#]{RESET}"
-    TAG_SEC = f"{BLUE}[🛡]{RESET}"
-BANNER = f"""{Colors.CYAN}{Colors.BOLD}
-  ██╗  ██╗███╗   ██╗ ██████╗  ██████╗██╗  ██╗███╗   ███╗ █████╗ ██╗██╗
-  ██║ ██╔╝████╗  ██║██╔═══██╗██╔════╝██║ ██╔╝████╗ ████║██╔══██╗██║██║
-  █████═╝ ██╔██╗ ██║██║   ██║██║     █████═╝ ██╔████╔██║███████║██║██║
-  ██╔═██╗ ██║╚██╗██║██║   ██║██║     ██╔═██╗ ██║╚██╔╝██║██╔══██║██║██║
-  ██║ ╚██╗██║ ╚████║╚██████╔╝╚██████╗██║ ╚██╗██║ ╚═╝ ██║██║  ██║██║███████╗
-  ╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝  ╚═════╝╚═╝  ╚═╝╚═╝     ╚═╝╚═╝  ╚═╝╚═╝╚══════╝
-{Colors.RESET}{Colors.GRAY}             [+] Advanced Email OSINT & Reconnaissance Framework [+]
-{Colors.MAGENTA}                           v2.0.0 - Next-Gen Edition{Colors.RESET}
+    HEADER = '\033[95m'
+    BLUE = '\033[94m'
+    CYAN = '\033[96m'
+    GREEN = '\033[92m'
+    WARNING = '\033[93m'
+    FAIL = '\033[91m'
+    ENDC = '\033[0m'
+    BOLD = '\033[1m'
+class SandboxSecurityException(Exception):
+    pass
+class OutOfFuelException(Exception):
+    pass
+# ==============================================================================
+# SOTA UPGRADE: DETERMINISTIC FUEL METERING (PROTOTYPE)
+# ==============================================================================
+class InstructionFuelMeter:
+    """
+    Unlike Wall-Clock time limits, this tracks the exact number of Python
+    bytecode instructions (opcodes) executed.
+    Note: While this empirically bounds execution to prevent DoS, sys.settrace
+    incurs significant runtime overhead. This serves as a prototype until a full
+    WebAssembly (WASM) or gVisor integration is deployed in Phase 17.
+    """
+    def __init__(self, max_fuel):
+        self.max_fuel = max_fuel
+        self.consumed_fuel = 0
+    def trace_execution(self, frame, event, arg):
+        if event == 'call':
+            frame.f_trace_opcodes = True
+            return self.trace_execution
+        elif event == 'opcode':
+            self.consumed_fuel += 1
+            if self.consumed_fuel > self.max_fuel:
+                raise OutOfFuelException(f"Sandbox halted! Code consumed max fuel limit ({self.max_fuel} opcodes).")
+        return self.trace_execution
+def _apply_strict_sandbox():
+    """
+    Applies extreme limitations on the child process environment.
+    """
+    # 1. Prevent Stack Overflow / Recursion bomb attacks
+    sys.setrecursionlimit(50)
+    # 2. Block Network Access completely
+    import socket
+    socket.socket = None # type: ignore
+    # 3. Block File System Access
+    import builtins
+    builtins.open = None # type: ignore
+def _sandbox_worker(func, args, queue, max_fuel):
+    """Isolated worker that drops privileges, injects fuel metering, and executes."""
+    try:
+        _apply_strict_sandbox()
+        # Inject Deterministic Fuel Meter
+        meter = InstructionFuelMeter(max_fuel)
+        sys.settrace(meter.trace_execution)
+        result = func(*args)
+        sys.settrace(None)
+        queue.put(("SUCCESS", result, meter.consumed_fuel))
+    except OutOfFuelException as e:
+        queue.put(("ERROR", str(e), max_fuel))
+#!/usr/bin/env python3
 """
-def print_banner():
-    print(BANNER)
-def badge_status(status_str):
-    s = str(status_str).upper()
-    if s in ["VERIFIED", "FOUND", "VALID", "TRUE", "PASS", "CONFIRMED"]:
-        return f"{Colors.GREEN}{Colors.BOLD}[ {status_str} ]{Colors.RESET}"
-    elif s in ["DISPOSABLE", "WARN", "QUARANTINE", "FILTERED", "SUSPICIOUS"]:
-        return f"{Colors.YELLOW}{Colors.BOLD}[ {status_str} ]{Colors.RESET}"
-    elif s in ["NOT FOUND", "NOTFD", "INVALID", "FAIL", "REJECT", "BLOCKED"]:
-        return f"{Colors.RED}{Colors.BOLD}[ {status_str} ]{Colors.RESET}"
-    else:
-        return f"{Colors.CYAN}{Colors.BOLD}[ {status_str} ]{Colors.RESET}"
+AnySentry Client Agent - Real-Time Telemetry Streamer
+Zero Kernel Drivers. Streams live mouse telemetry to AnySentry Server.
+Supports:
+1. Live Mode: Captures physical mouse coordinates on screen in real time.
+2. Simulator Mode: Streams synthetic human or aimbot patterns for testing.
+"""
+import sys
+import time
+import json
+import math
+import argparse
+import urllib.request
+from pathlib import Path
+# Try importing ctypes for Windows raw mouse capture
+try:
+    import ctypes
+    from ctypes import wintypes
+    HAS_WINDOWS_API = True
+except ImportError:
+    HAS_WINDOWS_API = False
+def stream_real_mouse(server_url: str, duration_sec: int = 15, player_id: str = "Player-1"):
+    """
+    Captures live physical mouse movements from the operating system
+    and streams real-time telemetry packets to the Sentry server.
+    """
+    print(f"[*] Starting Real Mouse Capture (Duration: {duration_sec}s)...")
+    print(f"    Streaming to: {server_url}/api/telemetry")
+    print("    Move your mouse around on the screen!")
+    last_x, last_y = 0, 0
+    start_time = time.time()
+    dt = 0.016  # 60Hz polling rate
+    if HAS_WINDOWS_API:
+        class POINT(ctypes.Structure):
+            _fields_ = [("x", ctypes.c_long), ("y", ctypes.c_long)]
+        pt = POINT()
+    while time.time() - start_time < duration_sec:
+        loop_start = time.time()
+        # Capture coordinates
+        if HAS_WINDOWS_API:
+            ctypes.windll.user32.GetCursorPos(ctypes.byref(pt))
+            x, y = pt.x, pt.y
+        else:
+            # Fallback for environments without ctypes
+            x = math.sin(time.time() * 2) * 500
+            y = math.cos(time.time() * 2) * 300
+        # Convert screen pixels to relative angular degrees (-180 to 180)
+        yaw = (x % 1920) / 1920.0 * 180.0 - 90.0
+        pitch = -((y % 1080) / 1080.0 * 90.0 - 45.0)
+        packet = {
+            "player_id": player_id,
+            "timestamp": time.time(),
+            "yaw": round(yaw, 3),
+            "pitch": round(pitch, 3),
+            "target_visible": False,
+            "shot_fired": False
+        }
+        # Send packet to Sentry server
+        send_packet(server_url, packet)
+        elapsed = time.time() - loop_start
+        sleep_time = max(0.0, dt - elapsed)
+        time.sleep(sleep_time)
+    print("[+] Real mouse streaming complete.")
